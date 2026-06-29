@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Locos x la Pizza | Pedidos Online - Santiago del Estero</title>
+  <meta name="description" content="Pedí tu pizza favorita online. Locos x la Pizza en Santiago del Estero. Las mejores pizzas, empanadas y más. Delivery y retiro." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23FF2E2E'/><text x='50' y='32' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' fill='white' text-anchor='middle'>LOCOS</text><text x='50' y='58' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' fill='white' text-anchor='middle'>X LA</text><text x='50' y='84' font-family='Arial Black,sans-serif' font-size='22' font-weight='900' fill='white' text-anchor='middle'>PIZZA</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== LOADER ====== -->
+  <div id="loader" class="loader-overlay">
+    <div class="loader-content">
+      <div class="loader-logo-wrap">
+        <svg class="loader-logo-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="160" height="160" rx="24" fill="#FF2E2E"/>
+          <text x="80" y="52" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">LOCOS</text>
+          <text x="80" y="95" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">X LA</text>
+          <text x="80" y="138" font-family="Arial Black, sans-serif" font-size="34" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">PIZZA</text>
+        </svg>
+      </div>
+      <div class="loader-text">Cargando sabores...</div>
+      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <svg class="nav-logo-svg" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+          <rect width="90" height="90" rx="12" fill="#FF2E2E"/>
+          <text x="45" y="30" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">LOCOS</text>
+          <text x="45" y="55" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">X LA</text>
+          <text x="45" y="80" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">PIZZA</text>
+        </svg>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#menu" class="nav-link">Menú</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+      <button class="cart-btn" id="cartBtn" onclick="toggleCart()">
+        <span class="cart-icon">🛒</span>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#menu" onclick="toggleMenu()">Menú</a>
+      <a href="#nosotros" onclick="toggleMenu()">Nosotros</a>
+      <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="floating-shape s1"></div>
+      <div class="floating-shape s2"></div>
+      <div class="floating-shape s3"></div>
+      <div class="floating-shape s4"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">¡Delivery & Retiro!</div>
+      <!-- LOGO PRINCIPAL -->
+      <div class="hero-logo-wrap">
+        <svg class="hero-logo-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="220" height="220" rx="28" fill="#FF2E2E"/>
+          <text x="110" y="72" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">LOCOS</text>
+          <text x="110" y="128" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">X LA</text>
+          <text x="110" y="184" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">PIZZA</text>
+        </svg>
+      </div>
+      <h1 class="hero-title">
+        Las mejores <span class="hero-accent">pizzas</span><br/>
+        de Santiago del Estero
+      </h1>
+      <p class="hero-subtitle">Las mejores pizzas de Santiago del Estero. Ingredientes frescos, sabores únicos y la locura que nos caracteriza.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">
+          <span>Ver Menú Completo</span>
+          <span class="btn-arrow">→</span>
+        </a>
+        <a href="https://wa.me/5493855351828?text=¡Hola!%20Quiero%20hacer%20un%20pedido" target="_blank" class="btn-secondary">
+          <span>Pedir por WhatsApp</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">13K+</span>
+          <span class="stat-label">Seguidores</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">238+</span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">4.9</span>
+          <span class="stat-label">Calificación</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <div class="hero-pizza-visual">
+        <div class="pizza-ring ring1"></div>
+        <div class="pizza-ring ring2"></div>
+        <div class="pizza-ring ring3"></div>
+        <div class="pizza-main-img-wrap"><img src="img/hero_pizza.jpg" alt="Locos por la Pizza" class="pizza-main-img" /></div>
+        <!-- Instagram live embed frame -->
+        <div class="instagram-badge">
+          <a href="https://www.instagram.com/locos.xlapizza" target="_blank" class="ig-badge-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            @locos.xlapizza
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Descubrí el menú</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- ====== STRIP PROMO ====== -->
+  <div class="strip-promo">
+    <div class="strip-inner">
+      <span>Pizzas artesanales</span>
+      <span>Siempre calientes</span>
+      <span>Delivery rápido</span>
+      <span>Ingredientes frescos</span>
+      <span>¡Somos los mejores locos!</span>
+      <span>Pedí por WhatsApp</span>
+      <span>Pizzas artesanales</span>
+      <span>Siempre calientes</span>
+      <span>Delivery rápido</span>
+      <span>Ingredientes frescos</span>
+    </div>
+  </div>
+
+  <!-- ====== MENÚ INTERACTIVO ====== -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Menú Interactivo</span>
+        <h2 class="section-title">Armá tu Pedido de <span class="accent">Pizzas</span></h2>
+        <p class="section-sub">Pasá el cursor o tocá las porciones de la pizza para ver detalles, elegir porciones o pizzas enteras y agregar al carrito.</p>
+      </div>
+
+      <div class="interactive-menu-container">
+        <!-- Columna de la Pizza Circular -->
+        <div class="pizza-wheel-column">
+          <div class="pizza-wheel" id="pizzaWheel">
+            <div class="pizza-wedge" data-id="p1" style="--rotation: 0deg;">
+              <img src="img/p1_muzzarella.jpg" alt="Muzzarella" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">Muzzarella</span>
+              </div>
+            </div>
+            <div class="pizza-wedge" data-id="p2" style="--rotation: 60deg;">
+              <img src="img/p2_4quesos.jpg" alt="4 Quesos" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">4 Quesos</span>
+              </div>
+            </div>
+            <div class="pizza-wedge" data-id="p3" style="--rotation: 120deg;">
+              <img src="img/p3_napolitana.jpg" alt="Napolitana" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">Napolitana</span>
+              </div>
+            </div>
+            <div class="pizza-wedge" data-id="p4" style="--rotation: 180deg;">
+              <img src="img/p4_fugazzeta.jpg" alt="Fugazzeta" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">Fugazzeta</span>
+              </div>
+            </div>
+            <div class="pizza-wedge" data-id="p5" style="--rotation: 240deg;">
+              <img src="img/p5_especial.jpg" alt="Especial" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">Especial</span>
+              </div>
+            </div>
+            <div class="pizza-wedge" data-id="p6" style="--rotation: 300deg;">
+              <img src="img/p6_calabresa.jpg" alt="Calabresa" class="wedge-img" loading="lazy" />
+              <div class="wedge-overlay"></div>
+              <div class="wedge-content">
+                <span class="wedge-name">Calabresa</span>
+              </div>
+            </div>
+            <!-- Pizza center cap -->
+            <div class="pizza-center-cap">
+              <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="width:36px;height:36px;">
+                <rect width="60" height="60" rx="60" fill="#FF2E2E"/>
+                <text x="30" y="22" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">LO</text>
+                <text x="30" y="40" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">COS</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna del Submenú / Panel de Detalles -->
+        <div class="pizza-detail-panel" id="pizzaDetailPanel">
+          <div class="panel-placeholder" id="panelPlaceholder">
+            <div class="placeholder-icon">
+              <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg" style="width:60px;height:60px;">
+                <rect width="60" height="60" rx="12" fill="#FF2E2E"/>
+                <text x="30" y="22" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">LO</text>
+                <text x="30" y="40" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">COS</text>
+              </svg>
+            </div>
+            <h3>¡Seleccioná una porción!</h3>
+            <p>Pasá el cursor o tocá cualquier porción de la pizza a la izquierda para ver su menú y configurar tu pedido.</p>
+          </div>
+          
+          <div class="panel-content" id="panelContent" style="display: none;">
+            <div class="panel-header">
+              <span class="panel-badge" id="panelBadge">POPULAR</span>
+              <h3 class="panel-title" id="panelTitle">Muzzarella</h3>
+              <p class="panel-desc" id="panelDesc">Salsa de tomate, queso mozzarella de primera calidad, aceitunas verdes y orégano.</p>
+            </div>
+
+            <!-- Selector de tipo (Entera o Porciones) -->
+            <div class="panel-group">
+              <label class="panel-label">¿Cómo querés pedirla?</label>
+              <div class="pizza-format-selector">
+                <button class="format-btn active" id="formatWhole" onclick="selectFormat('whole')">
+                  <span class="format-icon" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.3rem;">🍕</span>
+                  <div class="format-text">
+                    <strong>Pizza Completa</strong>
+                    <span id="priceWhole">$3500</span>
+                  </div>
+                </button>
+                <button class="format-btn" id="formatSlice" onclick="selectFormat('slice')">
+                  <span class="format-icon" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.3rem;">⅟₈</span>
+                  <div class="format-text">
+                    <strong>Porción Individual</strong>
+                    <span id="priceSlice">$450</span>
+                  </div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Selector de cantidades -->
+            <div class="panel-group">
+              <label class="panel-label">Cantidad</label>
+              <div class="panel-qty-control">
+                <button class="qty-btn-minus" onclick="adjustPanelQty(-1)">−</button>
+                <input type="number" class="qty-input-field" id="panelQtyInput" value="1" min="1" readonly />
+                <button class="qty-btn-plus" onclick="adjustPanelQty(1)">+</button>
+              </div>
+            </div>
+
+            <!-- Lógica Condicional de Entrega -->
+            <div class="panel-group">
+              <label class="panel-label">Método de entrega</label>
+              <div class="delivery-options-menu">
+                <label class="delivery-radio-option">
+                  <input type="radio" name="deliveryMethod" value="local" checked onchange="toggleDeliveryLocation(false)" />
+                  <span>Retiro en local</span>
+                </label>
+                <label class="delivery-radio-option">
+                  <input type="radio" name="deliveryMethod" value="delivery" onchange="toggleDeliveryLocation(true)" />
+                  <span>Envío a domicilio</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Casilla de Ubicación Inteligente -->
+            <div class="panel-group" id="deliveryAddressGroup" style="display: none;">
+              <label class="panel-label">Dirección de Envío</label>
+              <input type="text" class="address-input" id="deliveryAddressField" placeholder="Ej: Pedro León Gallo 123, B° Centro" />
+            </div>
+
+            <!-- Precio Final y Agregar -->
+            <div class="panel-action-row">
+              <div class="panel-final-price">
+                <span>Total estimado:</span>
+                <strong id="panelTotalPrice">$3500</strong>
+              </div>
+              <button class="btn-add-order" onclick="addPizzaFromPanel()">
+                <span>Agregar al Pedido</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Otros productos (Empanadas, Tartas, Bebidas) -->
+      <div class="other-products-header">
+        <h3 class="other-title">Más delicias de <span class="accent">nuestro menú</span></h3>
+      </div>
+      
+      <div class="category-tabs">
+        <button class="cat-tab active" onclick="filterMenu('empanadas')" data-cat="empanadas">Empanadas</button>
+        <button class="cat-tab" onclick="filterMenu('tartas')" data-cat="tartas">Tartas</button>
+        <button class="cat-tab" onclick="filterMenu('promos')" data-cat="promos">Promos</button>
+        <button class="cat-tab" onclick="filterMenu('bebidas')" data-cat="bebidas">Bebidas</button>
+      </div>
+      
+      <div class="menu-grid" id="menuGrid">
+        <!-- Otros productos generados por JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== NOSOTROS ====== -->
+  <section class="nosotros-section" id="nosotros">
+    <div class="container">
+      <div class="nosotros-grid">
+        <div class="nosotros-content">
+          <span class="section-badge">Quiénes somos</span>
+          <h2 class="section-title">La locura tiene <span class="accent">un sabor</span></h2>
+          <p>En Locos x la Pizza somos apasionados de la buena pizza. Cada día preparamos nuestra masa artesanal con amor y locura, usando los ingredientes más frescos de Santiago del Estero.</p>
+          <p>Somos más de 13.000 fans en Instagram que ya descubrieron por qué estamos locos por la pizza</p>
+          <div class="nosotros-features">
+            <div class="feature">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              </span>
+              <div>
+                <strong>Dos sucursales</strong>
+                <span>Pedro León Gallo 9 y Belgrano Sur 2430</span>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </span>
+              <div>
+                <strong>Horario de atención</strong>
+                <span>Todos los días de 19:00 a 00:00 hs</span>
+              </div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px;height:24px;"><path d="M5 12h14"/><path d="M12 5v14"/><path d="M3 12a9 9 0 0 1 9-9 9 9 0 0 1 9 9"/><path d="M12 19h2"/><path d="M12 22v2"/><path d="M9 19h2"/><path d="M9 22v2"/><path d="M15 19h2"/><path d="M15 22v2"/></svg>
+              </span>
+              <div>
+                <strong>Delivery y Retiro</strong>
+                <span>Pedí desde casa o retirá en local</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://www.instagram.com/locos.xlapizza" target="_blank" class="btn-instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            Seguinos en Instagram
+          </a>
+        </div>
+        <div class="nosotros-visual">
+          <div class="ig-embed-container">
+            <div class="ig-embed-header">
+              <div class="ig-profile-pic">
+                <svg viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;border-radius:50%;">
+                  <rect width="90" height="90" rx="12" fill="#FF2E2E"/>
+                  <text x="45" y="30" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">LOCOS</text>
+                  <text x="45" y="55" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">X LA</text>
+                  <text x="45" y="80" font-family="Arial Black, sans-serif" font-size="19" font-weight="900" fill="white" text-anchor="middle" letter-spacing="0.5">PIZZA</text>
+                </svg>
+              </div>
+              <div class="ig-profile-info">
+                <strong>locos.xlapizza</strong>
+                <span>Santiago del Estero, Argentina</span>
+              </div>
+            </div>
+            <div class="ig-logo-showcase">
+              <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" class="hero-logo-svg" style="width:220px;height:220px;border-radius:28px;box-shadow:0 16px 60px rgba(255,46,46,0.55),0 4px 20px rgba(0,0,0,0.6);">
+                <rect width="220" height="220" rx="28" fill="#FF2E2E"/>
+                <text x="110" y="72" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">LOCOS</text>
+                <text x="110" y="128" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">X LA</text>
+                <text x="110" y="184" font-family="Arial Black, sans-serif" font-size="46" font-weight="900" fill="white" text-anchor="middle" letter-spacing="1">PIZZA</text>
+              </svg>
+            </div>
+            <div class="ig-stats">
+              <div class="ig-stat"><strong>238</strong><span>posts</span></div>
+              <div class="ig-stat"><strong>13K</strong><span>seguidores</span></div>
+              <div class="ig-stat"><strong>81</strong><span>siguiendo</span></div>
+            </div>
+            <a href="https://www.instagram.com/locos.xlapizza" target="_blank" class="ig-visit-btn">
+              Ver perfil completo en Instagram →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACTO ====== -->
+  <section class="contacto-section" id="contacto">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">📍 Encontranos</span>
+        <h2 class="section-title">¿Dónde <span class="accent">estamos?</span></h2>
+      </div>
+      <div class="contacto-grid">
+        <div class="contacto-card">
+          <div class="contacto-icon">📍</div>
+          <h3>Sucursal 1</h3>
+          <p>Pedro León Gallo 9<br/>Santiago del Estero</p>
+        </div>
+        <div class="contacto-card">
+          <div class="contacto-icon">📍</div>
+          <h3>Sucursal 2</h3>
+          <p>Belgrano Sur 2430<br/>Santiago del Estero</p>
+        </div>
+        <div class="contacto-card">
+          <div class="contacto-icon">📱</div>
+          <h3>WhatsApp</h3>
+          <p>+54 385 535-1828</p>
+          <a href="https://wa.me/5493855351828?text=¡Hola!%20Quiero%20hacer%20un%20pedido%20🍕" target="_blank" class="contacto-btn">Escribirnos</a>
+        </div>
+        <div class="contacto-card">
+          <div class="contacto-icon">🕐</div>
+          <h3>Horario</h3>
+          <p>Todos los días<br/>19:00 – 00:00 hs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">
+        <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg" style="width:60px;height:60px;border-radius:10px;box-shadow:0 4px 16px rgba(255,46,46,0.4);flex-shrink:0;">
+          <rect width="70" height="70" rx="12" fill="#FF2E2E"/>
+          <text x="35" y="23" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">LOCOS</text>
+          <text x="35" y="42" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">X LA</text>
+          <text x="35" y="61" font-family="Arial Black, sans-serif" font-size="14" font-weight="900" fill="white" text-anchor="middle">PIZZA</text>
+        </svg>
+        <div>
+          <div class="footer-brand">Locos x la Pizza</div>
+          <div class="footer-tagline">¡La locura tiene sabor! 🤪</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/locos.xlapizza" target="_blank">Instagram</a>
+        <a href="https://wa.me/5493855351828" target="_blank">WhatsApp</a>
+        <a href="#menu">Menú</a>
+      </div>
+      <div class="footer-copy">© 2025 Locos x la Pizza · Santiago del Estero, Argentina</div>
+    </div>
+  </footer>
+
+  <!-- ====== CARRITO LATERAL ====== -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>🛒 Tu Pedido</h3>
+      <button onclick="toggleCart()" class="cart-close">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">
+        <div class="cart-empty-emoji">🍕</div>
+        <p>¡Tu carrito está vacío!</p>
+        <span>Agregá tus pizzas favoritas</span>
+      </div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-total-row">
+        <span>Subtotal:</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <div class="cart-tipo">
+        <button class="tipo-btn active" id="tipoDelivery" onclick="setTipo('delivery')">🚚 Delivery</button>
+        <button class="tipo-btn" id="tipoRetiro" onclick="setTipo('retiro')">🏠 Retiro</button>
+      </div>
+      <div class="cart-direccion" id="cartDireccion">
+        <label>Dirección de entrega</label>
+        <input type="text" id="direccionInput" placeholder="Ej: San Martín 456, 2° piso" />
+      </div>
+      <div class="cart-nombre">
+        <label>Tu nombre</label>
+        <input type="text" id="nombreInput" placeholder="Ej: Juan Pérez" />
+      </div>
+      <button class="btn-whatsapp-order" onclick="sendWhatsAppOrder()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Confirmar por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <!-- ====== TOAST ====== -->
+  <div class="toast" id="toast">
+    <span id="toastMsg">¡Producto agregado!</span>
+  </div>
+
+  <!-- ====== MODAL PRODUCTO ====== -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+  <div class="product-modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+
+  <!-- ====== CURSOR DE PIZZA ====== -->
+  <div class="pizza-cursor" id="pizzaCursor"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
